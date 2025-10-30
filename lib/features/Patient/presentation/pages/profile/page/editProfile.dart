@@ -23,6 +23,8 @@ class EditProfilePatient extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        resizeToAvoidBottomInset: false, // 👈 يخلي الصفحة تتحرك مع الكيبورد
+
       appBar: AppBar(
         title: Text('اعدادات لحساب'),
         backgroundColor: AppColors.primaryBlueColor,
@@ -108,6 +110,7 @@ class CardSeeting extends StatelessWidget {
                   barrierColor: Colors.black54,
                   builder: (BuildContext context) {
                     return Dialog(
+                      
                       child: SizedBox(
                         width: 300,
                         height: 200,
