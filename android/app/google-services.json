@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "1078435462997",
+    "project_id": "se7ty-6bda0",
+    "storage_bucket": "se7ty-6bda0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1078435462997:android:a925f06a1c7413059779dc",
+        "android_client_info": {
+          "package_name": "com.Eslam.se7ty"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1078435462997-jopjl4t57gl11dvj1qfrb6v8g49qvifp.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.Eslam.se7ty",
+            "certificate_hash": "2b3de8aa9142fd1a8d54175212794ad95f74a308"
+          }
+        },
+        {
+          "client_id": "1078435462997-j5ukrj6a96oro4tva6pfslk0q93dqekd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBavAH9Z7VWOga7uoFHkFJD2NuDbwxE-cI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1078435462997-j5ukrj6a96oro4tva6pfslk0q93dqekd.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1078435462997-ie9uqsv2cif08c36cvg0b5q625cq271m.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.Eslam.se7ty"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
