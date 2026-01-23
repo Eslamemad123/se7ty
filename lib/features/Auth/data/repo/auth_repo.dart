@@ -27,7 +27,6 @@ class AuthRepo {
           uid: userCredential.user!.uid,
         );
         await FireStoreProvider.createDoctor(doctor);
-        log('>>>>>>D>>>>> ${LocalHelper.getUserId()}');
 
         userCredential.user!.updatePhotoURL('2');
         return Right(userType);
@@ -38,7 +37,6 @@ class AuthRepo {
           uid: userCredential.user!.uid,
         );
         await FireStoreProvider.createPatient(patient);
-        log('>>>>>>P>>>>> ${LocalHelper.getUserId()}');
 
         userCredential.user!.updatePhotoURL('1');
         return Right(userType);

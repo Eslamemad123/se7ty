@@ -45,7 +45,6 @@ Future<String?> uploadImageToCloudinary(
       return responseData['secure_url'];
     } else {
       showMyDialog(context, 'حدث خطا اثناء رفع الصورة ');
-      showMyDialog(context, 'حدث خطا اثناء رفع الصورة ');
       return null;
     }
   } catch (e) {

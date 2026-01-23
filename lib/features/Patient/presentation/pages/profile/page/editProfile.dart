@@ -39,7 +39,6 @@ class EditProfilePatient extends StatelessWidget {
       ),
       body: BlocBuilder<PatientBloc, PatientState>(
         builder: (context, state) {
-          var bloc = context.read<PatientBloc>();
           if (state is PatientLoadingState) {
             return Center(child: CircularProgressIndicator());
           } else if (state is PatientSuccessgetPatientState) {

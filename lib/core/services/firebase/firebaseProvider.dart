@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:se7ty/features/Auth/data/model/doctor_model.dart';
 import 'package:se7ty/features/Auth/data/model/patient_model.dart';
+import 'package:se7ty/features/Patient/data/model/bookingModel.dart';
 
 class FireStoreProvider {
   static final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -12,9 +13,16 @@ class FireStoreProvider {
   static final CollectionReference _doctorCollection = _firestore.collection(
     'Doctors',
   );
+  static final CollectionReference _booksCollection = _firestore.collection(
+    'Books',
+  );
 
   static createDoctor(DoctorModel doctor) {
     _doctorCollection.doc(doctor.uid).set(doctor.toJson());
+  }
+
+  static createBook(BookingModel book) {
+    _booksCollection.doc(book.idBooking).set(book.toJson());
   }
 
   static Future<PatientModel> getPatient(String id) async {
@@ -46,6 +54,13 @@ class FireStoreProvider {
         .get();
   }
 
+  static Stream<QuerySnapshot> getBooks() {
+    return FirebaseFirestore.instance
+        .collection('Books')
+        .orderBy('date')
+        .snapshots();
+  }
+
   static Future<QuerySnapshot> getDoctorsSpeclization(String Speclization) {
     return _doctorCollection
         .where('specialization', isEqualTo: Speclization)
@@ -63,5 +78,9 @@ class FireStoreProvider {
     return _doctorCollection.orderBy('name').startAt([doctorName]).endAt([
       '$doctorName\uf8ff',
     ]).get();
+  }
+
+  static deleteBook(String id) {
+    _booksCollection.doc(id).delete();
   }
 }

@@ -1,13 +1,18 @@
+import 'dart:async';
 import 'dart:developer';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:se7ty/core/extentions/dialog.dart';
 import 'package:se7ty/core/routes/navigation.dart';
+import 'package:se7ty/core/routes/routes.dart';
 import 'package:se7ty/core/services/firebase/firebaseProvider.dart';
 import 'package:se7ty/features/Auth/data/model/doctor_model.dart';
 import 'package:se7ty/features/Auth/data/model/patient_model.dart';
+import 'package:se7ty/features/Patient/data/model/bookingModel.dart';
 import 'package:se7ty/features/Patient/presentation/bloc/patient_events.dart';
 import 'package:se7ty/features/Patient/presentation/bloc/patient_state.dart';
 
@@ -26,11 +31,17 @@ class PatientBloc extends Bloc<PatientEvents, PatientState> {
         await updateProfile(event.text, event.controller, emit);
       } else if (event is SearchForDoctorEvent) {
         await searchForDoctor(emit, event);
+      } else if (event is bookingEvent) {
+        await book(emit, event);
+      } else if (event is GetBooksEvent) {
+        await getBooks(emit);
       }
     });
   }
   List<DoctorModel> doctorsRting = [];
+  List<BookingModel> books = [];
   List<DoctorModel> doctorsSearch = [];
+  StreamSubscription? _booksSubscription;
 
   List<DoctorModel> doctorsSpeclization = [];
   final formKey = GlobalKey<FormState>();
@@ -64,6 +75,29 @@ class PatientBloc extends Bloc<PatientEvents, PatientState> {
       emit(PatientErroState());
     }
   }
+
+  getBooks(Emitter<PatientState> emit) async {
+  emit(PatientLoadingState());
+
+  await emit.forEach<QuerySnapshot>(
+    FireStoreProvider.getBooks(), // لازم تكون Stream
+    onData: (snapshot) {
+      books = snapshot.docs
+          .map(
+            (doc) =>
+                BookingModel.fromJson(doc.data() as Map<String, dynamic>),
+          )
+          .toList();
+
+      return PatientSuccessState();
+    },
+    onError: (error, stackTrace) {
+      log(error.toString());
+      return PatientErroState();
+    },
+  );
+}
+
 
   getDoctorsSpiclization(
     Emitter<PatientState> emit,
@@ -169,29 +203,46 @@ class PatientBloc extends Bloc<PatientEvents, PatientState> {
     Emitter<PatientState> emit,
     SearchForDoctorEvent event,
   ) async {
-    log('---- 1 ----${event.nameDoctor}');
     try {
       emit(PatientLoadingState());
-      log('---- 2 ----');
-
       var doctor = await FireStoreProvider.searchForDoctor(event.nameDoctor);
-      log('---- 3 ----');
-
       doctorsSearch = doctor.docs
           .map(
             (doc) => DoctorModel.fromJson(doc.data() as Map<String, dynamic>),
           )
           .toList();
-      log('---- 4 ----${doctorsSearch}    ${doctorsSearch.length}');
 
       emit(SearchForDoctorState(doctorsSearch));
-      log('---- 5 ----');
     } on Exception catch (e) {
-      log('---- 6 ----');
-
       log(e.toString());
       emit(PatientErroState());
-      log('---- 7 ----');
+    }
+  }
+
+  book(Emitter<PatientState> emit, bookingEvent event) {
+    final docRef = FirebaseFirestore.instance.collection('bookings').doc();
+    var book = BookingModel(
+      idBooking: docRef.id,
+      idPatient: FirebaseAuth.instance.currentUser!.uid,
+      idDoctor: event.idDoctor,
+      name: nameController.text,
+      phone: phoneController.text,
+      description: bioController.text,
+      date: dateController.text,
+      hour: event.hour,
+      nameDoctor: event.nameDoctor,
+      locationDoctor: event.locationDoctor,
+    );
+    try {
+      FireStoreProvider.createBook(book);
+      pushAndRemoveUntil(context: event.context, route: Routes.Main_patient);
+      showMyDialog(
+        event.context,
+        'تم حجز المعاد بنجاح ',
+        type: DialogType.success,
+      );
+    } on Exception catch (e) {
+      log('error booking${e.toString()}');
     }
   }
 }

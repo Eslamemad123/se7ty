@@ -3,6 +3,22 @@ import 'package:flutter/material.dart';
 class PatientEvents {}
 
 class PatientDetDoctorsRatingEvent extends PatientEvents {}
+class GetBooksEvent extends PatientEvents {}
+
+class bookingEvent extends PatientEvents {
+  String nameDoctor;
+  String locationDoctor;
+  String hour;
+  String idDoctor;
+  BuildContext context;
+  bookingEvent({
+    required this.hour,
+    required this.idDoctor,
+    required this.locationDoctor,
+    required this.nameDoctor,
+    required this.context
+  });
+}
 
 class PatientDoctorSpeclizationEvent extends PatientEvents {
   PatientDoctorSpeclizationEvent(this.Speclization);
@@ -14,10 +30,12 @@ class PatientUpdateProfilePatientEvent extends PatientEvents {
   String text;
   String controller;
 }
+
 class SearchForDoctorEvent extends PatientEvents {
   SearchForDoctorEvent(this.nameDoctor);
   String nameDoctor;
 }
+
 class PatientGEtPatientEvent extends PatientEvents {}
 
 class PatientUpdatePasswordEvent extends PatientEvents {

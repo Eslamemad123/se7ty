@@ -9,7 +9,6 @@ import 'package:se7ty/features/Auth/presentation/pages/doctorDetails/page/doctor
 import 'package:se7ty/features/Auth/presentation/pages/login/page/loginScreen.dart';
 import 'package:se7ty/features/Auth/presentation/pages/signUp/page/signUpScreen.dart';
 import 'package:se7ty/features/Patient/presentation/bloc/patient_events.dart';
-import 'package:se7ty/features/Patient/presentation/bloc/patient_state.dart';
 import 'package:se7ty/features/Patient/presentation/pages/Home/page/doctorsSpiclization.dart';
 import 'package:se7ty/features/Patient/presentation/pages/Home/page/home_screen.dart';
 import 'package:se7ty/features/Patient/presentation/bloc/patient_bloc.dart';

@@ -79,7 +79,6 @@ class AuthBloc extends Bloc<AuthEvents, AuthState> {
 
   updateDoctor(Emitter<AuthState> emit) async {
     emit(AuthLoading());
-    log('>>>>>>>>>>> ${LocalHelper.getUserId()}');
     var doctor = DoctorModel(
       uid: LocalHelper.getUserId(),
       bio: bioController.text,

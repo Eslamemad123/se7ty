@@ -22,14 +22,16 @@ class TextFormRegistar extends StatelessWidget {
         ),
         Gap(30),
         detailsTextFormRegister(
+          
           controller: bloc.nameController,
           text: 'اسم المريض',
           subText: 'الأسم',
         ),
 
         detailsTextFormRegister(
-          controller: bloc.nameController,
+          controller: bloc.phoneController,
           text: 'رقم الهاتف',
+          
           subText: 'الهاتف',
         ),
 

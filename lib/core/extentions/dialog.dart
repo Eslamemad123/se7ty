@@ -19,7 +19,7 @@ showMyDialog(
           ? AppColors.red
           : type == DialogType.warning
           ? Colors.orange
-          : AppColors.primaryBlueColor,
+          : const Color.fromARGB(255, 33, 200, 33),
       content: Text(message),
     ),
   );
