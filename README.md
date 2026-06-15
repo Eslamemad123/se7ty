@@ -1,88 +1,188 @@
 # 🏥 Doctor Appointment Booking App
 
+<p align="center">
+  <img src="ScreenApp/home.png" width="900"/>
+</p>
+
 ## 📱 About The App
-A mobile application that allows patients to easily book appointments with doctors, choose the appropriate specialty and doctor, and manage their bookings through a complete profile management system.  
-The app is designed to provide a simple and seamless user experience for both **patients** and **doctors**.
+
+**Doctor Appointment Booking App** is a Flutter-based healthcare platform that simplifies the process of finding doctors and booking medical appointments. Patients can browse doctors by specialty, search for specific doctors, schedule appointments, and manage their bookings, while doctors can create professional profiles and make themselves available for appointments.
+
+---
+
+
+## 🎥 Demo Video
+[Watch the Demo Video Here](https://www.linkedin.com/posts/eslam-emad-2218712a7_flutter-mobiledevelopment-activity-7420549489393942528-ekNG?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEn9DvkBIvMkEsL6hvHxiCUaWaCuovYccnw)
+
+---
+
+## 📊 Project Statistics
+
+* 10+ Screens
+* Dual User Roles (Patient & Doctor)
+* Appointment Booking System
+* Firebase Authentication
+* Doctor Search & Filtering
+* Specialty-Based Browsing
+* Profile Management
+* Clean Architecture
+* Flutter Bloc State Management
+* Cloudinary Image Upload
 
 ---
 
 ## ✨ Features
 
 ### 👤 Patient Features
-- User registration and login
-- Browse doctors sorted by rating
-- Search for a specific doctor by name
-- Browse doctors by specialty  
-  - Such as: Cardiology, Orthopedics, and more
-- View doctor profile details
-- Book an appointment based on **date and time**
-- View all personal bookings
-- Cancel appointments at any time
-- Edit personal profile information
-- Change password
-- Logout
+
+✔ User Registration & Login
+
+✔ Browse Doctors by Rating
+
+✔ Search Doctors by Name
+
+✔ Browse Doctors by Specialty
+
+✔ View Doctor Profiles
+
+✔ Book Appointments
+
+✔ View Booking History
+
+✔ Cancel Appointments
+
+✔ Edit Profile Information
+
+✔ Change Password
+
+✔ Logout
 
 ---
 
 ### 🩺 Doctor Features
-- Register as a doctor
-- Upload a profile picture
-- Select medical specialty
-- Add phone number
-- Write a short professional description
-- Doctor profile is visible to patients with booking availability
+
+✔ Doctor Registration
+
+✔ Upload Profile Picture
+
+✔ Select Medical Specialty
+
+✔ Add Contact Information
+
+✔ Create Professional Profile
+
+✔ Manage Availability Information
 
 ---
 
-## 🧠 App Flow
-1. When the app starts, the user sees:
-   - A list of doctors sorted by rating
-2. The patient can:
-   - Search for a doctor
-   - Or select a specific specialty
-3. When selecting a doctor:
-   - Navigate to the doctor’s profile page
-   - Click on the **Book Appointment** button
-4. Choose:
-   - Appointment date
-   - Suitable time
-5. Confirm the booking
-6. View or cancel appointments from the bookings page
+### 📅 Appointment Management
+
+✔ Select Appointment Date
+
+✔ Select Appointment Time
+
+✔ Confirm Booking
+
+✔ View Upcoming Appointments
+
+✔ Cancel Existing Appointments
+
+---
+
+## 📸 App Screens
+
+### Authentication
+
+<p align="center">
+  <img src="ScreenApp/welcom.png" width="220"/>
+  <img src="ScreenApp/login.png" width="220"/>
+  <img src="ScreenApp/signUp.png" width="220"/>
+</p>
+
+---
+
+### Home & Search
+
+<p align="center">
+  <img src="ScreenApp/home.png" width="220"/>
+  <img src="ScreenApp/search.png" width="220"/>
+</p>
+
+---
+
+### Profile Management
+
+<p align="center">
+  <img src="ScreenApp/profile.png" width="220"/>
+  <img src="ScreenApp/editProfile.png" width="220"/>
+  <img src="ScreenApp/setting.png" width="220"/>
+</p>
+
+---
+
+### Appointment Management
+
+<p align="center">
+  <img src="ScreenApp/books.png" width="220"/>
+</p>
+
+---
+
+### Doctor Registration
+
+<p align="center">
+  <img src="ScreenApp/registerDoctor.png" width="220"/>
+</p>
+
+---
+
+## 🏗️ Architecture
+
+The application follows **Clean Architecture** with a feature-based structure, separating Presentation, Domain, and Data layers to ensure scalability, maintainability, and clean code practices.
 
 ---
 
 ## 🛠️ Tech Stack
-- Flutter & Dart
-- Clean Architecture
-- State Management (Bloc)
-- REST API (Cloudinary)
-- Authentication System (Firebase)
-- Image Picker
 
----## 📸 App Screenshots
+### Core Technologies
 
-<p align="center">
-  <img src="ScreenApp/welcom.png" width="220" />
-  <img src="ScreenApp/login.png" width="220" />
-  <img src="ScreenApp/signUp.png" width="220" />
-</p>
+* Flutter
+* Dart
+* Firebase Authentication
+* Cloud Firestore
 
-<p align="center">
-  <img src="ScreenApp/home.png" width="220" />
-  <img src="ScreenApp/search.png" width="220" />
-  <img src="ScreenApp/profile.png" width="220" />
-</p>
+### State Management & Architecture
 
-<p align="center">
-  <img src="ScreenApp/editProfile.png" width="220" />
-  <img src="ScreenApp/books.png" width="220" />
-  <img src="ScreenApp/setting.png" width="220" />
-</p>
+* Flutter Bloc
+* Clean Architecture
 
-<p align="center">
-  <img src="ScreenApp/registerDoctor.png" width="220" />
-</p>
+### Services & Integrations
 
+* Cloudinary
+* Image Picker
+
+### Additional Tools
+
+* Shared Preferences
+* Flutter ScreenUtil
+
+---
+
+## 🔥 Technical Highlights
+
+* Role-based experience for Patients and Doctors.
+* Appointment booking and cancellation workflow.
+* Doctor search and specialty filtering system.
+* Firebase Authentication for secure user management.
+* Cloudinary integration for doctor profile image uploads.
+* Scalable architecture using Flutter Bloc and Clean Architecture.
+
+---
 
 ## 👨‍💻 Author
-Developed by **Eslam Emad** using Flutter
+
+Developed by **Eslam Emad**
+
+<p align="center">
+  <b>Flutter Developer</b>
+</p>
