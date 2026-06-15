@@ -1,8 +1,5 @@
 # 🏥 Doctor Appointment Booking App
 
-<p align="center">
-  <img src="ScreenApp/home.png" width="900"/>
-</p>
 
 ## 📱 About The App
 
